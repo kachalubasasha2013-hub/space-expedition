@@ -24,3 +24,4 @@ def timer(func):
         print(f"[TIMER] Execution time: {elapsed:.4f} seconds")
         return result
     return wrapper
+# Decorators module verified
