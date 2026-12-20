@@ -115,6 +115,8 @@ SHIP_TYPES: dict[str, type[SpaceShip]] = {
 }
 
 
-def create_ship(choice: str, name: str) -> SpaceShip:
-    ship_cls = SHIP_TYPES.get(choice, ResearchShip)
+def create_ship(choice: str, name: str) -> SpaceShip | None:
+    ship_cls = SHIP_TYPES.get(choice)
+    if ship_cls is None:
+        return None
     return ship_cls(name)
